@@ -6,9 +6,13 @@ from twilio.twiml.messaging_response import MessagingResponse
 
 app = Flask(__name__)
 
-NVIDIA_API_KEY = (
-    "api key here"
-)
+NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
+if not NVIDIA_API_KEY:
+  raise RuntimeError(
+      "NVIDIA_API_KEY ortam değişkeni tanımlı değil. Lütfen ortam değişkeni"
+      " olarak ayarlayın."
+  )
+
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 
 
@@ -27,7 +31,7 @@ def whatsapp_reply():
 
       if "image" in media_type:
         # Twilio'dan görseli indirip base64 formatına çeviriyoruz
-        img_data = requests.get(media_url).content
+        img_data = requests.get(media_url, timeout=30).content
         b64_image = base64.b64encode(img_data).decode("utf-8")
 
         prompt_text = (
