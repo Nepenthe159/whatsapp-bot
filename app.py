@@ -7,7 +7,7 @@ from twilio.twiml.messaging_response import MessagingResponse
 app = Flask(__name__)
 
 NVIDIA_API_KEY = (
-    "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"
+    "api key here"
 )
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 
